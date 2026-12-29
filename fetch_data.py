@@ -45,7 +45,7 @@ def main():
             rows.append([city, t] + weather_values + air_values)#actual data
 
     #saving to a CSV
-    filename = f"awair_{date.today() - timedelta(days=1)}.csv"
+    filename = f"data/awair_{date.today() - timedelta(days=1)}.csv"
     with open(filename, "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["city", "observed_at"] + WEATHER_FIELDS + AIR_FIELDS)#header
