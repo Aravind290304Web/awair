@@ -1,5 +1,6 @@
 USE ROLE SYSADMIN;
---table to store csv data
+
+--raw table to store csv data
 CREATE TABLE IF NOT EXISTS awair.raw.readings (
   city                 VARCHAR,        
   observed_at          TIMESTAMP_NTZ,  
