@@ -1,0 +1,37 @@
+name: Daily data load
+
+on:
+  schedule:
+    - cron: "30 1 * * *"   # 01:30 UTC = 7:00 am in India
+  workflow_dispatch:        # adds a button to run it by hand
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Kolkata      # so "yesterday" means yesterday in India
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Fetch yesterday's data
+        run: |
+          mkdir -p data
+          python fetch_data.py
+
+      - name: Load into Snowflake
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          SNOWFLAKE_PRIVATE_KEY_FILE: /tmp/rsa_key.p8
+        run: |
+          printf '%s\n' "$SNOWFLAKE_PRIVATE_KEY" > "$SNOWFLAKE_PRIVATE_KEY_FILE"
+          python load_data.py
