@@ -1,14 +1,14 @@
-#upload yesterday's CSV to Snowflake and load it into the raw table
+#upload yesterday's csv to snowflake and load it into the raw table
 import os
 from datetime import date, timedelta
 from pathlib import Path
 
 import snowflake.connector
 
-#the same file name that fetch_data.py creates
+#same file name created by fetch_data.py
 csv_file = Path(f"data/awair_{date.today() - timedelta(days=1)}.csv").resolve()
 
-#the bot's private key: by default, the one in your user folder
+#the bot's private key
 key_file = os.environ.get(
     "SNOWFLAKE_PRIVATE_KEY_FILE", str(Path.home() / "rsa_key.p8")
 )

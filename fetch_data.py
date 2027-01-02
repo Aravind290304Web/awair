@@ -1,5 +1,5 @@
-#awair STEP 1:- save yesterday's hourly weather and air quality to a CSV
-#CSV will be placed in Snowflake's Internal Stage
+#awair step_1:- save yesterday's hourly weather and air quality to csv
+#csv will be placed in snowflake's internal stage
 import csv
 from datetime import date, timedelta
 
@@ -32,10 +32,10 @@ def get_hourly(url, lat, lon, fields):#returns a dictionary
 
 def main(): 
     rows = []
-    for city, (lat, lon) in CITIES.items():#city name & coordinates
+    for city, (lat, lon) in CITIES.items():#city name and coordinates
         weather = get_hourly(WEATHER_URL, lat, lon, WEATHER_FIELDS)#dictionary
         air = get_hourly(AIR_URL, lat, lon, AIR_FIELDS)#dictionary
-        #match the two responses by timestamp, not by position
+        #match the two responses by timestamp not by position
         air_by_time = {
             t: [air[f][i] for f in AIR_FIELDS] for i, t in enumerate(air["time"])
         }
@@ -44,7 +44,7 @@ def main():
             air_values = air_by_time.get(t, [None] * len(AIR_FIELDS))
             rows.append([city, t] + weather_values + air_values)#actual data
 
-    #saving to a CSV
+    #saving to csv
     filename = f"data/awair_{date.today() - timedelta(days=1)}.csv"
     with open(filename, "w", newline="") as f:
         writer = csv.writer(f)

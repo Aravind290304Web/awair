@@ -1,6 +1,8 @@
 USE ROLE ACCOUNTADMIN;
 
 CREATE ROLE IF NOT EXISTS awair_loader;
+
+--permissions
 GRANT USAGE ON WAREHOUSE awair_wh TO ROLE awair_loader;
 GRANT USAGE ON DATABASE awair TO ROLE awair_loader;
 GRANT USAGE ON SCHEMA awair.raw TO ROLE awair_loader;

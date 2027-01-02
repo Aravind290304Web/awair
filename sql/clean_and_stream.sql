@@ -19,3 +19,10 @@ CREATE STREAM IF NOT EXISTS awair.raw.readings_stream
   SHOW_INITIAL_ROWS = TRUE;
 
 SELECT COUNT(*) FROM awair.raw.readings_stream;
+
+--checking latest rows
+SELECT DATE(observed_at) AS day, COUNT(*) AS row_count
+FROM awair.analytics.hourly_readings
+GROUP BY day
+ORDER BY day DESC
+LIMIT 5;

@@ -22,7 +22,7 @@ flowchart LR
 
 ## Tech stack
 
-Python, Snowflake (stages, `COPY INTO`, Streams, Tasks), SQL, Streamlit in Snowflake, Git
+Python, Snowflake Stages, Snowflake Streams, Snowflake Tasks, SQL, Streamlit in Snowflake, Git, GitHub Actions
 
 ## How to run it
 
@@ -45,11 +45,10 @@ Python, Snowflake (stages, `COPY INTO`, Streams, Tasks), SQL, Streamlit in Snowf
 
 - The data comes from model estimates, not street sensors.
 - About a month of history cannot show seasonal patterns.
-- Fetching and loading are still manual. The Task only processes data already in Snowflake.
+- A GitHub Actions workflow fetches and loads data daily. Days it misses are not backfilled automatically.
 
 ## Next steps
 
-- Automate the daily fetch and load with GitHub Actions
 - Add more cities
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/)

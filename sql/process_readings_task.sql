@@ -25,4 +25,5 @@ ALTER TASK awair.analytics.process_readings RESUME;
 EXECUTE TASK awair.analytics.process_readings;
 show tasks in account;
 
+--checking
 SELECT COUNT(*) FROM awair.analytics.hourly_readings;
